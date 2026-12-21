@@ -1,4 +1,8 @@
-pandas
-openpyxl
-pyinstaller
-pypdf
+﻿watchdog>=4.0.0
+pypdf>=4.0.0
+pdf2image>=1.17.0
+pytesseract>=0.3.10
+docx2pdf>=0.1.8
+pandas>=2.0.0
+openpyxl>=3.1.0
+pillow>=10.0.0

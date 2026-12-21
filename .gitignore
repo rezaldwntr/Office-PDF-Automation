@@ -1,4 +1,30 @@
+# Dependencies & Binaries
+Tesseract-OCR/
+poppler/
+poppler-*/
+.venv/
+venv/
 __pycache__/
+*.py[cod]
 build/
 dist/
-*.spec
+
+# Logs, Temp, & Local Cache
+logs/
+log_*.txt
+temp/
+*.log
+*.tmp
+*.reorder.tmp
+New folder/
+.codegraph/
+*.lnk
+
+# Sensitive PII Data & Local Config
+master_pegawai*.xlsx
+laporan_*.xlsx
+*.xlsx
+*.xls
+config.json
+*.db
+*.sqlite

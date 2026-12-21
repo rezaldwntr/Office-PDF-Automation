@@ -1,0 +1,20 @@
+{
+  "folder_a": "D:/Dokumen/PK/Isi Perjanjian",
+  "folder_b": "D:/Dokumen/PK/Scan Tanda Tangan PK",
+  "folder_c": "D:/Dokumen/PK/Output Gabung",
+  "folder_sk": "D:/Dokumen/SK",
+  "folder_pk": "D:/Dokumen/PK/Output Gabung",
+  "folder_gabungan_sk_pk": "D:/Dokumen/Share SK dan PK",
+  "auto_watch_sk": true,
+  "sk_match_master": true,
+  "sk_group_folder": "unor",
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "poppler_path": "C:\\poppler\\Library\\bin",
+  "ocr_lang": "ind",
+  "debounce_seconds": 3.0,
+  "regex_nip": "NIP[\\s.:]*([0-9]{18})",
+  "regex_nama": "Nama[\\s.:]*([A-Za-z\\s.,\\x27]+)",
+  "merge_mode": "pegawai",
+  "organize_mode": "copy",
+  "pk_share_pegawai_only": true
+}
