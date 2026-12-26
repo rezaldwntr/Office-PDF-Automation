@@ -7,9 +7,17 @@
 ## CodeGraph (CLI / MCP)
 - Gunakan `codegraph_explore` (MCP) atau `codegraph explore "<simbol/pertanyaan>"` lewat terminal sebelum `grep` manual. Jalankan `codegraph init` jika `.codegraph/` belum ada.
 
-## Sinkronisasi `SYNC_LOG.md`
-- Di lokal: tambahkan 1 baris ringkasan di `G:\My Drive\Dev APPS\SYNC_LOG.md` di bawah `## Log Belum Tersinkron`.
-- Di Remote Agent (Cloud): jika `SYNC_LOG.md` terpasang via Google Drive resource/plugin, perbarui baris log; jika tidak, sertakan baris ringkasan siap-salin di akhir balasan.
+## Pelaporan Progres ke Project Hub (Sync Inbox)
+Setiap selesai implementasi fitur, perbaikan bug, atau push commit:
+- **Lokal (Windows):** jalankan:
+  `powershell -ExecutionPolicy Bypass -File "C:\Users\ACER\Documents\Credentials\sync-inbox.ps1" -Proyek "Otomatisasi" -Tugas "<Judul Tugas>" -Status "Selesai" -Ringkasan "<Hash commit & ringkasan hasil>"`
+- **Cloud Remote Agent (Linux):** jika `$SYNC_INBOX_URL` dan `$SYNC_INBOX_TOKEN` tersedia, kirim HTTP POST JSON (`token`, `proyek`, `tugas`, `status`, `ringkasan`) ke `$SYNC_INBOX_URL` menggunakan `curl -sSL`:
+  ```bash
+  curl -sSL -X POST "$SYNC_INBOX_URL" \
+    -H "Content-Type: application/json" \
+    -d "$(python3 -c 'import json,os,sys; print(json.dumps({"token":os.environ["SYNC_INBOX_TOKEN"],"proyek":"Otomatisasi","tugas":sys.argv[1],"status":sys.argv[2],"ringkasan":sys.argv[3]}))' "<Judul Tugas>" "Selesai" "<Hash commit & ringkasan hasil>")"
+  ```
+- Jika gagal/offline, catat cadangan ke `G:\My Drive\Dev APPS\SYNC_LOG.md`.
 
 ## Gaya Komunikasi (Caveman Terse)
 - Jawab langsung pada inti, padat, tanpa basa-basi. Pertahankan 100% fakta teknis, path, perintah, angka, dan pesan error secara verbatim.
