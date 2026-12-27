@@ -11,13 +11,13 @@
 Setiap selesai implementasi fitur, perbaikan bug, atau push commit:
 - **Lokal (Windows):** jalankan:
   `powershell -ExecutionPolicy Bypass -File "C:\Users\ACER\Documents\Credentials\sync-inbox.ps1" -Proyek "Otomatisasi" -Tugas "<Judul Tugas>" -Status "Selesai" -Ringkasan "<Hash commit & ringkasan hasil>"`
-- **Cloud Remote Agent (Linux):** jika `$SYNC_INBOX_URL` dan `$SYNC_INBOX_TOKEN` tersedia, kirim HTTP POST JSON (`token`, `proyek`, `tugas`, `status`, `ringkasan`) ke `$SYNC_INBOX_URL` menggunakan `curl -sSL`:
+- **Cloud Remote Agent (Linux):** jika `$SYNC_INBOX_URL` dan `$SYNC_INBOX_TOKEN` tersedia, kirim HTTP POST JSON (`token`, `proyek`, `tugas`, `status`, `ringkasan`) ke `$SYNC_INBOX_URL` menggunakan `curl -sSL` **tanpa `-X POST`** (flag `-d` otomatis mengirim POST lalu mengikuti redirect 302 Google Apps Script dengan GET):
   ```bash
-  curl -sSL -X POST "$SYNC_INBOX_URL" \
+  curl -sSL "$SYNC_INBOX_URL" \
     -H "Content-Type: application/json" \
     -d "$(python3 -c 'import json,os,sys; print(json.dumps({"token":os.environ["SYNC_INBOX_TOKEN"],"proyek":"Otomatisasi","tugas":sys.argv[1],"status":sys.argv[2],"ringkasan":sys.argv[3]}))' "<Judul Tugas>" "Selesai" "<Hash commit & ringkasan hasil>")"
   ```
-- Jika gagal/offline, catat cadangan ke `G:\My Drive\Dev APPS\SYNC_LOG.md`.
+- Jika gagal/offline, catat cadangan ke `G:\My Drive\Dev APPS\SYNC_LOG.md` (Windows) atau `SYNC_LOG.md` Google Drive (File ID: `1Fp6p35oWbqJhixWT7GtqBOTVUn2ZNM45`) via `gdrive` CLI (Linux Cloud).
 
 ## Gaya Komunikasi (Caveman Terse)
 - Jawab langsung pada inti, padat, tanpa basa-basi. Pertahankan 100% fakta teknis, path, perintah, angka, dan pesan error secara verbatim.
