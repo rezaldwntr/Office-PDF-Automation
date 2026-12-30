@@ -21,3 +21,7 @@ Setiap selesai implementasi fitur, perbaikan bug, atau push commit:
 
 ## Gaya Komunikasi (Caveman Terse)
 - Jawab langsung pada inti, padat, tanpa basa-basi. Pertahankan 100% fakta teknis, path, perintah, angka, dan pesan error secara verbatim.
+
+## Aturan Penulisan Deskripsi GitHub PR
+- Pembaca utama PR adalah CEO (non-programmer). Tulis bagian "Ringkasan" dalam bahasa Indonesia sehari-hari yang mudah dipahami: fokus pada fitur apa yang selesai, cara pakainya, pengaman/risiko yang dicegah, dan hasil tes.
+- Hindari jargon teknis di ringkasan utama. Jargon teknis dan detail kode cukup disimpan di `HANDOFF_SPEC.md` atau disembunyikan di dalam blok `<details><summary>Detail Teknis (Programmer)</summary>...</details>`.
